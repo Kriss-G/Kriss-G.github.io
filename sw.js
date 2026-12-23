@@ -1,4 +1,4 @@
-const V='pfandkoenig-2',F=['./','index.html','manifest.json','datenschutz.html','icon-192.png','icon-512.png','icon-maskable.png'];
+const V='pfandkoenig-3',F=['./','index.html','manifest.json','datenschutz.html','icon-192.png','icon-512.png','icon-maskable.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('pfandkoenig-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 /* erst das Netz (fuer Updates), ohne Internet aus dem Speicher */
